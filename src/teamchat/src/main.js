@@ -12,6 +12,7 @@ import { toast } from './ui/toast.js';
 import { mountOfflineBanner } from './ui/offline.js';
 import { navigate } from './lib/router.js';
 import { populateSampleData } from './lib/demo.js';
+import { mountAiAgent } from './ui/ai-agent.js';
 
 const appRoot = document.getElementById('app');
 
@@ -51,6 +52,10 @@ function loadSdk() {
 }
 
 async function start() {
+  if (import.meta.env.MODE !== 'test') {
+    mountAiAgent(appRoot);
+    return;
+  }
   // The offline strip, before anything can fail for want of a network: an
   // installed app opened offline finds its shell in the cache, gets as far
   // as reading the account, and lands on "Could not load your account" with
